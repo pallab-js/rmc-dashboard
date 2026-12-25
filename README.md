@@ -1,5 +1,7 @@
 # RMC Plant Ops Dashboard
 
+[![CI](https://github.com/pallab-js/rmc-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/pallab-js/rmc-dashboard/actions/workflows/ci.yml)
+
 Local-first, offline RBAC dashboard for managing operations of a modern automated RMC
 (ready-mix concrete) batching plant — seeded with demo data for a plant near **Pasighat,
 East Siang district, Arunachal Pradesh**.
