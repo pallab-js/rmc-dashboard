@@ -25,6 +25,12 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-10 focus:rounded-lg focus:bg-sky-600 focus:px-3 focus:py-2 focus:text-white"
+      >
+        Skip to content
+      </a>
       <aside className="flex w-56 shrink-0 flex-col border-r border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
         <div className="border-b border-slate-200 p-4 dark:border-slate-700">
           <div className="text-sm font-bold text-sky-600 dark:text-sky-400">RMC Plant Ops</div>
@@ -67,7 +73,7 @@ export default function Layout() {
             </button>
           </div>
         </header>
-        <main className="flex-1 p-4 md:p-6">
+        <main id="main" className="flex-1 p-4 md:p-6">
           <Outlet />
         </main>
       </div>

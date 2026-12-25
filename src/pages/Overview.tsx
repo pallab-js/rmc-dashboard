@@ -11,6 +11,9 @@ const GRADE_COLORS: Record<string, string> = {
 
 const nf = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 })
 
+// Charts honour prefers-reduced-motion (recharts animates via JS, not CSS)
+const reduceMotion = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+
 export default function Overview() {
   const data = useLiveQuery(async () => {
     const [orders, batches, dispatches, inventory, qc] = await Promise.all([
@@ -91,7 +94,7 @@ export default function Overview() {
               <XAxis dataKey="day" tick={{ fontSize: 11 }} />
               <YAxis tick={{ fontSize: 11 }} width={40} />
               <Tooltip />
-              <Line type="monotone" dataKey="m3" stroke="#0ea5e9" strokeWidth={2} dot={false} />
+              <Line type="monotone" dataKey="m3" stroke="#0ea5e9" strokeWidth={2} dot={false} isAnimationActive={!reduceMotion} />
             </LineChart>
           </ResponsiveContainer>
         </div>
@@ -100,7 +103,7 @@ export default function Overview() {
           <h2 className="mb-2 text-sm font-semibold">Mix split by grade (m³)</h2>
           <ResponsiveContainer width="100%" height={220}>
             <PieChart>
-              <Pie data={byGrade} dataKey="m3" nameKey="name" innerRadius={55} outerRadius={85} label>
+              <Pie data={byGrade} dataKey="m3" nameKey="name" innerRadius={55} outerRadius={85} label isAnimationActive={!reduceMotion}>
                 {byGrade.map(d => <Cell key={d.name} fill={GRADE_COLORS[d.name] ?? '#64748b'} />)}
               </Pie>
               <Tooltip />
@@ -117,7 +120,7 @@ export default function Overview() {
               <XAxis dataKey="name" tick={{ fontSize: 11 }} />
               <YAxis allowDecimals={false} tick={{ fontSize: 11 }} width={30} />
               <Tooltip />
-              <Bar dataKey="count" fill="#0ea5e9" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="count" fill="#0ea5e9" radius={[4, 4, 0, 0]} isAnimationActive={!reduceMotion} />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -131,8 +134,8 @@ export default function Overview() {
               <YAxis tick={{ fontSize: 11 }} width={40} />
               <Tooltip />
               <Legend />
-              <Bar dataKey="ordered" name="Ordered" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
-              <Bar dataKey="delivered" name="Delivered" fill="#14b8a6" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="ordered" name="Ordered" fill="#8b5cf6" radius={[4, 4, 0, 0]} isAnimationActive={!reduceMotion} />
+              <Bar dataKey="delivered" name="Delivered" fill="#14b8a6" radius={[4, 4, 0, 0]} isAnimationActive={!reduceMotion} />
             </BarChart>
           </ResponsiveContainer>
         </div>
